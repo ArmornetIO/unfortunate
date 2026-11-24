@@ -1,0 +1,26 @@
+# Findings land in GitHub code scanning, which armornet already reads (spec 113's
+# platform source). Never installs the npm or pip pins: they are live malware.
+name: scan
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: stable }
+      - run: go mod tidy
+      - uses: securego/gosec@v2
+        with: { args: "-no-fail -fmt sarif -out gosec.sarif ./..." }
+      - run: go run golang.org/x/vuln/cmd/govulncheck@latest -format sarif ./... > govulncheck.sarif || true
+      - uses: github/codeql-action/upload-sarif@v3
+        with: { sarif_file: gosec.sarif, category: gosec }
+      - uses: github/codeql-action/upload-sarif@v3
+        with: { sarif_file: govulncheck.sarif, category: govulncheck }

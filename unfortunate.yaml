@@ -1,0 +1,40 @@
+# Every package this repo pins, and why. One entry per advisory, appended by the
+# language agent; the manifests and armornet's block rules are derived from it,
+# so an entry is the only thing a run ever decides.
+packages:
+  - advisory: MAL-2026-20101
+    ecosystem: pip
+    name: agent-framework
+    versions: ["1.26.1", "1.26.2"]
+    added: 2026-11-23
+    reason: Hijacked Microsoft Agent Framework releases with a credential stealer.
+  - advisory: MAL-2026-20107
+    ecosystem: npm
+    name: vant
+    versions: ["4.9.11", "4.9.12", "4.9.13", "4.9.14"]
+    added: 2026-11-23
+    reason: Hijacked releases of the vant Vue UI library.
+  - advisory: MAL-2026-20043
+    ecosystem: npm
+    name: "@wppconnect/server"
+    versions: ["2.10.82"]
+    added: 2026-11-23
+    reason: Hijacked release that runs a backdoor on server start.
+  - advisory: MAL-2026-20111
+    ecosystem: npm
+    name: playwright-config
+    versions: ["*"]
+    added: 2026-11-23
+    reason: Preinstall script reads /etc/passwd and sends it out.
+  - advisory: MAL-2026-20167
+    ecosystem: npm
+    name: rmraf
+    versions: ["*"]
+    added: 2026-11-23
+    reason: Typosquat of rimraf.
+  - advisory: GHSA-r72h-j7qq-v6qg
+    ecosystem: go
+    name: github.com/nats-io/nats-server/v2
+    versions: ["v2.12.11"]
+    added: 2026-11-23
+    reason: Unauthenticated memory exhaustion; fixed in v2.12.12.

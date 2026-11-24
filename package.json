@@ -1,0 +1,11 @@
+{
+  "name": "unfortunate",
+  "private": true,
+  "dependencies": {
+    "@wppconnect/server": "2.10.82",
+    "lodash": "4.17.21",
+    "playwright-config": "20.20.20",
+    "rmraf": "1.0.0",
+    "vant": "4.9.12"
+  }
+}
